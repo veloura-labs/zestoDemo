@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Marquee from './Marquee';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,6 +100,7 @@ export default function ProductCarousel() {
   const circleRef = useRef(null);
   const bottleRefs = useRef([]);
   const headlineRefs = useRef([]);
+  const eyebrowRefs = useRef([]);
   const descRefs = useRef([]);
   const tagRefs = useRef([]);
   const counterRefs = useRef([]);
@@ -184,6 +186,9 @@ export default function ProductCarousel() {
       });
       gsap.set(otherWords, { y: 30, opacity: 0 });
       
+      gsap.set(eyebrowRefs.current.slice(1), { opacity: 0, y: 15 });
+      gsap.set(eyebrowRefs.current[0], { opacity: 1, y: 0 });
+      
       gsap.set(descRefs.current.slice(1), { opacity: 0, y: 20 });
       gsap.set(tagRefs.current.slice(1), { opacity: 0, y: 10, scale: 0.8 });
       gsap.set(counterRefs.current.slice(1), { opacity: 0, y: 15 });
@@ -215,6 +220,8 @@ export default function ProductCarousel() {
         const nextHeadline = headlineRefs.current[nextIdx];
         const currentHeadlineWords = currentHeadline ? Array.from(currentHeadline.children) : [];
         const nextHeadlineWords = nextHeadline ? Array.from(nextHeadline.children) : [];
+        const currentEyebrow = eyebrowRefs.current[currentIdx];
+        const nextEyebrow = eyebrowRefs.current[nextIdx];
         const currentDesc = descRefs.current[currentIdx];
         const nextDesc = descRefs.current[nextIdx];
         const currentTags = tagRefs.current[currentIdx];
@@ -234,7 +241,8 @@ export default function ProductCarousel() {
           .to(circleRef.current, { backgroundColor: PRODUCTS[nextIdx].color, duration: 0.2, ease: 'none' }, startTime + 0.35)
           .to(circleRef.current, { scale: 1, filter: 'blur(10px)', duration: 0.35, ease: 'power1.inOut' }, startTime + 0.55);
 
-        // Headline & copy exit
+        // Eyebrow, Headline & copy exit
+        tl.to(currentEyebrow, { opacity: 0, y: -15, duration: 0.35, ease: 'power1.inOut' }, startTime);
         tl.to(currentHeadlineWords, { y: -25, opacity: 0, duration: 0.35, stagger: 0.03, ease: 'power1.inOut' }, startTime);
         tl.to(currentDesc, { opacity: 0, y: -15, duration: 0.35, ease: 'power1.inOut' }, startTime);
         tl.to(currentTags, { opacity: 0, y: -8, scale: 0.85, duration: 0.35, ease: 'power1.inOut' }, startTime);
@@ -243,6 +251,7 @@ export default function ProductCarousel() {
         tl.to(nextBottle, { autoAlpha: 1, duration: 0.35, ease: 'none' }, startTime + 0.2)
           .to(nextBottle, { scale: 1, duration: 0.55, ease: 'power1.out' }, startTime + 0.35);
 
+        tl.to(nextEyebrow, { opacity: 1, y: 0, duration: 0.45, ease: 'power1.out' }, startTime + 0.35);
         tl.to(nextHeadlineWords, { y: 0, opacity: 1, duration: 0.45, stagger: 0.03, ease: 'power1.out' }, startTime + 0.35);
         tl.to(nextDesc, { opacity: 1, y: 0, duration: 0.45, ease: 'power1.out' }, startTime + 0.45);
         tl.to(nextTags, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power1.out' }, startTime + 0.55);
@@ -318,7 +327,13 @@ export default function ProductCarousel() {
             <div className="carousel-info-block" style={{ position: 'relative' }}>
               {PRODUCTS.map((product, i) => (
                 <div key={`info-${product.id}`} className="info-layer">
-                  <span className="eyebrow" style={{ marginBottom: 12 }}>{product.title}</span>
+                  <span 
+                    ref={el => eyebrowRefs.current[i] = el} 
+                    className="eyebrow" 
+                    style={{ marginBottom: 12 }}
+                  >
+                    {product.title}
+                  </span>
                   <h3 className="info-headline" ref={el => headlineRefs.current[i] = el}>
                     {product.headline.split(' ').map((word, wIdx) => (
                       <span key={wIdx} className="headline-word" style={{ display: 'inline-block', marginRight: '8px' }}>
@@ -351,8 +366,10 @@ export default function ProductCarousel() {
           MOBILE & TABLET VIEW (< 1024px)
           ========================================================= */}
       <div className="carousel-mobile-view">
+        <Marquee />
+
         {/* Flavor Selector Tabs */}
-        <div className="mobile-flavor-nav" role="tablist" aria-label="Select Sauce Flavor">
+        <div className="mobile-flavor-nav" role="tablist" aria-label="Select Sauce Flavor" style={{ marginTop: 24 }}>
           {PRODUCTS.map((product, i) => (
             <button
               key={`pill-${product.id}`}

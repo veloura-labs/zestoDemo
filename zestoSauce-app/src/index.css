@@ -15,8 +15,8 @@
   --radius-lg: 20px;
   --radius-full: 9999px;
   --container: 1320px;
-  --header-height: 72px;
-  --header-height-mobile: 60px;
+  --header-height: 84px;
+  --header-height-mobile: 64px;
 }
 
 *, *::before, *::after {
@@ -109,65 +109,50 @@ h1, h2, h3, h4 {
    SITE HEADER & NAVIGATION
    ================================================================ */
 .site-header {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(16, 11, 6, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(85, 76, 64, 0.3);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  background: var(--bg);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
-  padding: 0 28px;
-  max-width: var(--container);
-  margin: 0 auto;
+  padding: 0 40px;
+  height: 64px;
   position: relative;
 }
 
 /* Center Logo on Desktop */
 .site-logo {
-  display: flex;
-  align-items: center;
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 110;
   transition: transform 0.2s ease;
 }
 
-.site-logo:hover {
-  transform: scale(1.03);
-}
-
 .site-logo img {
-  height: 38px;
-  width: auto;
-  object-fit: contain;
+  width: 190px;
+  height: auto;
+  display: block;
 }
 
-/* Desktop Logo Center Alignment */
-@media (min-width: 1024px) {
-  .site-logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .site-logo:hover {
-    transform: translateX(-50%) scale(1.03);
-  }
+.site-logo:hover {
+  transform: translateX(-50%) scale(1.03);
 }
 
 /* Nav links list */
 .site-nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 40px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -177,8 +162,8 @@ h1, h2, h3, h4 {
 .fill-link {
   display: inline-flex;
   align-items: center;
-  height: var(--header-height);
-  padding: 0 8px;
+  height: 64px;
+  padding: 0 10px;
   position: relative;
   cursor: pointer;
   text-decoration: none;
@@ -200,18 +185,17 @@ h1, h2, h3, h4 {
 
 .fill-base, .fill-overlay {
   font-family: 'Anton', sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 400;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
 }
 
 .fill-base {
-  color: var(--text);
+  color: #ffffff;
   display: block;
-  transition: color 0.2s ease;
 }
 
 .fill-overlay {
@@ -484,12 +468,15 @@ h1, h2, h3, h4 {
    ================================================================ */
 .hero {
   position: relative;
-  padding: calc(var(--header-height) + 60px) 0 48px;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  padding: 120px 0 40px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .hero-content {
@@ -497,42 +484,17 @@ h1, h2, h3, h4 {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.hero-badges-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-
-.hero-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  background: rgba(245, 228, 199, 0.05);
-  border: 1px solid var(--border-light);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
 .hero-heading {
   font-family: 'Anton', sans-serif;
-  font-size: clamp(34px, 7.8vw, 108px);
-  line-height: 0.94;
+  font-size: clamp(46px, 8.2vw, 133px);
+  line-height: 0.90;
   text-transform: uppercase;
-  margin: 0 0 20px;
-  word-break: normal;
-  overflow-wrap: break-word;
+  margin-top: 14px;
+  letter-spacing: 0.5px;
 }
 
 .hero-outline {
@@ -544,34 +506,6 @@ h1, h2, h3, h4 {
   color: var(--text);
 }
 
-.hero-subtitle {
-  font-size: clamp(15px, 2.2vw, 19px);
-  color: rgba(245, 228, 199, 0.78);
-  max-width: 580px;
-  line-height: 1.6;
-  margin: 0 auto 28px;
-}
-
-.hero-scroll-prompt {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  opacity: 0.8;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  cursor: pointer;
-  margin-top: 10px;
-}
-
-.hero-scroll-prompt:hover {
-  opacity: 1;
-  transform: translateY(3px);
-  color: var(--cta);
-}
 
 /* ================================================================
    PRODUCT CAROUSEL (DESKTOP & MOBILE RESPONSIVE)
@@ -809,7 +743,8 @@ h1, h2, h3, h4 {
     display: flex !important;
     flex-direction: column;
     width: 100%;
-    padding: 32px 0 60px;
+    margin: 0 auto;
+    padding: 0 0 60px;
     position: relative;
   }
 
@@ -1431,7 +1366,7 @@ footer {
    ================================================================ */
 @media (max-width: 767px) {
   :root {
-    --header-height: 60px;
+    --header-height: 68px;
   }
 
   .site-nav {
@@ -1449,7 +1384,11 @@ footer {
   }
 
   .site-logo img {
-    height: 32px;
+    width: auto;
+    height: 52px;
+    max-height: 54px;
+    max-width: 170px;
+    object-fit: contain;
   }
 
   .mobile-header-controls {
@@ -1461,17 +1400,12 @@ footer {
   }
 
   .hero {
-    padding: calc(var(--header-height) + 36px) 0 28px;
-  }
-
-  .hero-badges-row {
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-
-  .hero-badge-pill {
-    padding: 4px 10px;
-    font-size: 10px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--header-height) + 24px) 0 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 }
 

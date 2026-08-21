@@ -40,22 +40,22 @@ function FillLink({ href, label, onClick }) {
 }
 
 const NAV_LEFT = [
-  { label: 'FLAVORS', href: '#products' },
-  { label: 'STORY',   href: '#story' },
-  { label: 'RECIPES', href: '#products' },
+  { label: 'SHOP',      href: '#products' },
+  { label: 'WHOLESALE', href: '#contact' },
+  { label: 'ABOUT',     href: '#story' },
 ];
 
 const NAV_RIGHT = [
-  { label: 'WHOLESALE', href: '#contact' },
+  { label: 'CONTACT',   href: '#footer' },
   { label: 'FAQ',       href: '#footer' },
 ];
 
 const MOBILE_LINKS = [
-  { label: 'ALL FLAVORS', href: '#products' },
-  { label: 'THE INGREDIENTS', href: '#story' },
-  { label: 'WHY ZESTO', href: '#story' },
+  { label: 'SHOP', href: '#products' },
   { label: 'WHOLESALE', href: '#contact' },
-  { label: 'CONTACT US', href: '#footer' },
+  { label: 'ABOUT', href: '#story' },
+  { label: 'CONTACT', href: '#footer' },
+  { label: 'FAQ', href: '#footer' },
 ];
 
 export default function Header() {
@@ -101,7 +101,7 @@ export default function Header() {
             ))}
           </ul>
 
-          {/* Logo */}
+          {/* Logo — Center Crest */}
           <a href="#" className="site-logo" aria-label="Zesto Sauce Home" onClick={closeMenu}>
             <img src="/zesto-sauce-logo.png" alt="Zesto Sauce" />
           </a>
@@ -114,17 +114,14 @@ export default function Header() {
               </li>
             ))}
             <li>
-              <button 
-                className="header-cart-btn"
-                onClick={() => {
+              <FillLink 
+                href="#products" 
+                label={`CART (${cartCount})`}
+                onClick={(e) => {
+                  e.preventDefault();
                   window.dispatchEvent(new CustomEvent('zesto:add-to-cart', { detail: { title: 'Order' } }));
                 }}
-                aria-label="View Cart"
-              >
-                <ShoppingBag size={15} />
-                <span>CART</span>
-                <span className="cart-badge">{cartCount}</span>
-              </button>
+              />
             </li>
           </ul>
 
