@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Marquee from './Marquee';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -366,8 +365,6 @@ export default function ProductCarousel() {
           MOBILE & TABLET VIEW (< 1024px)
           ========================================================= */}
       <div className="carousel-mobile-view">
-        <Marquee />
-
         {/* Single Active Flavor Badge */}
         <div className="mobile-single-flavor-badge">
           <span className="single-flavor-pill">
