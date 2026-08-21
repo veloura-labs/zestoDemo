@@ -1,17 +1,15 @@
-import { useState, useEffect } from 'react';
-
-import { useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { ShoppingBag, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 
-/* Renders a link with a GSAP text fill reveal on hover —
-   base text with an overlay text that expands in width. */
+/* Desktop hover text fill reveal */
 function FillLink({ href, label, onClick }) {
   const fillRef = useRef(null);
 
   const handleMouseEnter = () => {
     gsap.to(fillRef.current, {
       width: '100%',
-      duration: 0.4,
+      duration: 0.35,
       ease: 'power3.out'
     });
   };
@@ -19,7 +17,7 @@ function FillLink({ href, label, onClick }) {
   const handleMouseLeave = () => {
     gsap.to(fillRef.current, {
       width: '0%',
-      duration: 0.4,
+      duration: 0.35,
       ease: 'power3.out'
     });
   };
@@ -42,32 +40,59 @@ function FillLink({ href, label, onClick }) {
 }
 
 const NAV_LEFT = [
-  { label: 'SHOP',      href: '#' },
-  { label: 'WHOLESALE', href: '#' },
-  { label: 'ABOUT',     href: '#story' },
+  { label: 'FLAVORS', href: '#products' },
+  { label: 'STORY',   href: '#story' },
+  { label: 'RECIPES', href: '#products' },
 ];
 
 const NAV_RIGHT = [
-  { label: 'CONTACT',   href: '#' },
-  { label: 'FAQ',       href: '#' },
-  { label: 'CART (0)',  href: '#' },
+  { label: 'WHOLESALE', href: '#contact' },
+  { label: 'FAQ',       href: '#footer' },
+];
+
+const MOBILE_LINKS = [
+  { label: 'ALL FLAVORS', href: '#products' },
+  { label: 'THE INGREDIENTS', href: '#story' },
+  { label: 'WHY ZESTO', href: '#story' },
+  { label: 'WHOLESALE', href: '#contact' },
+  { label: 'CONTACT US', href: '#footer' },
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
 
+  // Listen for global cart update events
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    const handleCartAdd = () => {
+      setCartCount((c) => c + 1);
+    };
+
+    window.addEventListener('zesto:add-to-cart', handleCartAdd);
+    return () => {
+      window.removeEventListener('zesto:add-to-cart', handleCartAdd);
+    };
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [menuOpen]);
 
-  const close = () => setMenuOpen(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <>
       <header className="site-header">
         <nav className="site-nav">
-          {/* Desktop links — left */}
+          {/* Desktop links — Left */}
           <ul className="site-nav-links left-links" role="list">
             {NAV_LEFT.map(({ label, href }) => (
               <li key={label}>
@@ -76,41 +101,99 @@ export default function Header() {
             ))}
           </ul>
 
-          {/* Logo — center */}
-          <a href="#" className="site-logo">
+          {/* Logo */}
+          <a href="#" className="site-logo" aria-label="Zesto Sauce Home" onClick={closeMenu}>
             <img src="/zesto-sauce-logo.png" alt="Zesto Sauce" />
           </a>
 
-          {/* Desktop links — right */}
+          {/* Desktop links — Right */}
           <ul className="site-nav-links right-links" role="list">
             {NAV_RIGHT.map(({ label, href }) => (
               <li key={label}>
                 <FillLink href={href} label={label} />
               </li>
             ))}
+            <li>
+              <button 
+                className="header-cart-btn"
+                onClick={() => {
+                  window.dispatchEvent(new CustomEvent('zesto:add-to-cart', { detail: { title: 'Order' } }));
+                }}
+                aria-label="View Cart"
+              >
+                <ShoppingBag size={15} />
+                <span>CART</span>
+                <span className="cart-badge">{cartCount}</span>
+              </button>
+            </li>
           </ul>
 
-          {/* Hamburger (mobile only) */}
-          <button
-            className={`hamburger${menuOpen ? ' open' : ''}`}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          {/* Mobile Header Controls (Cart + Hamburger) */}
+          <div className="mobile-header-controls">
+            <button 
+              className="header-cart-btn"
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent('zesto:add-to-cart', { detail: { title: 'Order' } }));
+              }}
+              aria-label="View Cart"
+            >
+              <ShoppingBag size={15} />
+              <span className="cart-badge">{cartCount}</span>
+            </button>
+
+            <button
+              className={`hamburger${menuOpen ? ' open' : ''}`}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
         </nav>
       </header>
 
-      {/* Mobile overlay */}
-      <div className={`mobile-menu${menuOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
-        {[...NAV_LEFT, ...NAV_RIGHT].map(({ label, href }) => (
-          <a key={label} href={href} onClick={close} className="mobile-menu-link">
-            {label}
+      {/* Mobile Drawer Overlay */}
+      <div 
+        className={`mobile-menu${menuOpen ? ' open' : ''}`} 
+        role="dialog" 
+        aria-modal="true"
+        aria-label="Mobile Navigation"
+      >
+        <div className="mobile-menu-links">
+          {MOBILE_LINKS.map(({ label, href }) => (
+            <a 
+              key={label} 
+              href={href} 
+              onClick={closeMenu} 
+              className="mobile-menu-link"
+            >
+              <span>{label}</span>
+              <span className="arrow">→</span>
+            </a>
+          ))}
+        </div>
+
+        <div className="mobile-menu-footer">
+          <a 
+            href="#products" 
+            onClick={closeMenu}
+            className="btn btn-primary mobile-menu-cta"
+          >
+            <span>SHOP ALL SAUCES</span>
+            <ArrowRight size={18} />
           </a>
-        ))}
+
+          <div className="mobile-menu-socials">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+            <span>•</span>
+            <a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a>
+            <span>•</span>
+            <a href="#story" onClick={closeMenu}>Small Batch</a>
+          </div>
+        </div>
       </div>
     </>
   );
