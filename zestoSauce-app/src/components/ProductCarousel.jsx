@@ -368,20 +368,26 @@ export default function ProductCarousel() {
       <div className="carousel-mobile-view">
         <Marquee />
 
-        {/* Flavor Selector Tabs */}
-        <div className="mobile-flavor-nav" role="tablist" aria-label="Select Sauce Flavor" style={{ marginTop: 24 }}>
-          {PRODUCTS.map((product, i) => (
-            <button
-              key={`pill-${product.id}`}
-              role="tab"
-              aria-selected={activeMobileIdx === i}
-              className={`flavor-pill-btn${activeMobileIdx === i ? ' active' : ''}`}
-              onClick={() => goToMobileSlide(i)}
-            >
-              <span>{product.id}</span>
-              <span>{product.shortName}</span>
-            </button>
-          ))}
+        {/* Single Active Flavor Badge */}
+        <div className="mobile-single-flavor-badge">
+          <span className="single-flavor-pill">
+            <span className="pill-num">0{activeMobileIdx + 1}</span>
+            <span className="pill-divider">•</span>
+            <span className="pill-name">{activeProduct.title}</span>
+          </span>
+
+          <div className="mobile-dot-indicators" role="tablist" aria-label="Sauce flavor selector">
+            {PRODUCTS.map((p, i) => (
+              <button
+                key={p.id}
+                role="tab"
+                aria-label={`Select ${p.title}`}
+                aria-selected={activeMobileIdx === i}
+                className={`mobile-dot${activeMobileIdx === i ? ' active' : ''}`}
+                onClick={() => goToMobileSlide(i)}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Interactive Touch Stage */}
