@@ -1396,6 +1396,10 @@ footer {
   .site-nav {
     height: var(--header-height);
     padding: 0 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
 
   .site-nav-links {
@@ -1403,20 +1407,28 @@ footer {
   }
 
   .site-logo {
-    position: static;
-    transform: none !important;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%) !important;
+    z-index: 120;
+    display: block;
   }
 
   .site-logo img {
-    width: auto;
-    height: 48px;
-    max-height: 50px;
-    max-width: 150px;
-    object-fit: contain;
+    width: 135px;
+    max-width: 140px;
+    height: auto;
+    max-height: none;
+    display: block;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
   }
 
   .mobile-header-controls {
     display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 130;
   }
 
   .hamburger {
@@ -1425,7 +1437,7 @@ footer {
 
   .hero {
     min-height: auto !important;
-    padding: calc(var(--header-height) + 28px) 0 32px !important;
+    padding: 160px 0 32px !important;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -1437,7 +1449,7 @@ footer {
   }
 
   .hero-heading {
-    font-size: clamp(30px, 8.5vw, 52px);
+    font-size: clamp(28px, 8vw, 48px);
     line-height: 0.94;
     margin-top: 10px;
     letter-spacing: 0.02em;
